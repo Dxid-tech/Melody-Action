@@ -1,0 +1,6 @@
+{
+  "name": "Melody",
+  "description": "A modern music player with 5-band equalizer, playlist management, sleep timer, local library scanner, and real-time audio visualization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
