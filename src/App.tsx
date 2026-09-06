@@ -44,6 +44,8 @@ import { NowPlayingBar } from './components/NowPlayingBar';
 import { NowPlayingScreen } from './components/NowPlayingScreen';
 import { SleepTimerModal } from './components/SleepTimerModal';
 import { AddToPlaylistModal } from './components/AddToPlaylistModal';
+import { AndroidApkModal } from './components/AndroidApkModal';
+import { PWAInstallButton } from './components/PWAInstallButton';
 
 export default function App() {
   // App state
@@ -70,6 +72,7 @@ export default function App() {
   // Modals
   const [isNowPlayingOpen, setIsNowPlayingOpen] = useState(false);
   const [isSleepTimerOpen, setIsSleepTimerOpen] = useState(false);
+  const [isApkModalOpen, setIsApkModalOpen] = useState(false);
   const [addToPlaylistSong, setAddToPlaylistSong] = useState<Song | null>(null);
 
   // Sleep Timer
@@ -548,6 +551,8 @@ export default function App() {
 
         {/* Header Right */}
         <div className="flex items-center gap-2">
+          <PWAInstallButton onOpenApkModal={() => setIsApkModalOpen(true)} />
+
           {sleepRemainingSeconds !== null && (
             <button
               onClick={() => setIsSleepTimerOpen(true)}
@@ -619,6 +624,7 @@ export default function App() {
             onClearLocalLibrary={handleClearLocalLibrary}
             onRestoreBackup={handleRestoreBackup}
             favorites={favorites}
+            onOpenApkModal={() => setIsApkModalOpen(true)}
           />
         )}
       </main>
@@ -734,6 +740,12 @@ export default function App() {
         playlists={playlists}
         onCreatePlaylist={handleCreatePlaylist}
         onToggleSongInPlaylist={handleToggleSongInPlaylist}
+      />
+
+      {/* Android APK & PWA Install Modal */}
+      <AndroidApkModal
+        isOpen={isApkModalOpen}
+        onClose={() => setIsApkModalOpen(false)}
       />
     </div>
   );
